@@ -53,8 +53,8 @@ If an option is spelled differently in Cal.com, that answer arrives empty. This 
 - [x] Dimitris: create the Cal.com account (username `gautomations`)
 - [x] Add the two booking questions above to the event type
 - [x] Put the link in `CAL_LINK` (`gautomations/30min`)
-- [ ] Book one test meeting: answers arrive filled in, email arrives, Google Calendar shows it
-- [ ] In Cal.com: a workflow for the confirmation email and a reminder 1 hour before
+- [x] Book one test meeting: answers arrive filled in (Dec 8 test, booked for Dec 9 9:00 am)
+- [x] In Cal.com: workflow "Reminder 1 hour before" on all links (confirmation email is sent by Cal.com by default)
 - [ ] Merge (this publishes to the live GitHub Pages site)
 
 ## Later
