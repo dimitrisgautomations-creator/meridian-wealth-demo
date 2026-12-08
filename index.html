@@ -266,6 +266,55 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:70px
   .trust-row{gap:24px}
   .banner{padding:46px 28px}
 }
+
+/* ===== Booking popup (Cal.com) ===== */
+.bk{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,8,16,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .35s var(--ease)}
+.bk.open{display:flex}
+.bk.show{opacity:1}
+.bk-card{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 48px);overflow:auto;background:linear-gradient(180deg,var(--navy-700),var(--navy-800));border:1px solid var(--line);border-radius:18px;padding:38px 38px 32px;box-shadow:0 40px 120px rgba(0,0,0,.6);transform:translateY(18px);transition:transform .45s var(--ease),max-width .45s var(--ease)}
+.bk.show .bk-card{transform:none}
+.bk-card.wide{max-width:980px}
+.bk-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ivory-dim);font-size:20px;line-height:1;cursor:pointer;transition:all .25s}
+.bk-x:hover,.bk-x:focus-visible{color:var(--navy-900);background:var(--gold);outline:none}
+.bk-steps{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin-bottom:18px}
+.bk-steps i{width:26px;height:2px;border-radius:2px;background:var(--line);transition:background .3s}
+.bk-steps i.on{background:var(--gold)}
+.bk-card h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;color:var(--ivory);margin-bottom:8px}
+.bk-card h3 em{color:var(--gold);font-style:italic}
+.bk-sub{color:var(--ivory-dim);font-size:14.5px;line-height:1.6;margin-bottom:24px}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bk-f{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.bk-f label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.bk-f label span{text-transform:none;letter-spacing:0;opacity:.75}
+.bk-f input,.bk-f select,.bk-f textarea{width:100%;font:inherit;font-size:15px;color:var(--ivory);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:13px 14px;transition:border-color .25s,background .25s}
+.bk-f textarea{resize:vertical;min-height:76px}
+.bk-f select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+.bk-f select option{background:var(--navy-800);color:var(--ivory)}
+.bk-f input:focus,.bk-f select:focus,.bk-f textarea:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.07)}
+.bk-f.bad input,.bk-f.bad select{border-color:#D98A7A}
+.bk-err{display:none;font-size:12.5px;color:#E6A596}
+.bk-f.bad .bk-err{display:block}
+.bk-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px;flex-wrap:wrap}
+.bk-fine{font-size:12px;color:var(--slate);line-height:1.5;max-width:30ch}
+.bk-back{background:none;border:0;color:var(--gold);font:inherit;font-size:13.5px;cursor:pointer;padding:0;margin-bottom:14px}
+.bk-back:hover{color:var(--gold-bright)}
+.bk-cal{position:relative;min-height:520px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+#bkCalInline{width:100%;min-height:520px}
+.bk-state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:32px;color:var(--ivory-dim);font-size:14.5px;line-height:1.6;background:var(--navy-800)}
+.bk-state[hidden]{display:none}
+.bk-state strong{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ivory)}
+.bk-spin{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold);animation:bkspin .9s linear infinite}
+@keyframes bkspin{to{transform:rotate(360deg)}}
+[data-bk-step][hidden]{display:none}
+@media(max-width:760px){
+  .bk{padding:0;align-items:flex-end}
+  .bk-card,.bk-card.wide{max-width:none;max-height:94vh;border-radius:18px 18px 0 0;padding:30px 20px 24px}
+  .bk-row{grid-template-columns:1fr;gap:0}
+  .bk-card h3{font-size:25px}
+  .bk-actions .btn{width:100%;text-align:center}
+  .bk-fine{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.bk,.bk-card{transition:none}.bk-spin{animation-duration:2.5s}}
 </style>
 </head>
 <body>
@@ -289,7 +338,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:70px
     <a class="link" href="#process">Process</a>
     <a class="link" href="#plans">Engagements</a>
     <a class="btn btn-ghost" href="#contact">Client Login</a>
-    <a class="btn btn-gold" href="#contact">Book a Call</a>
+    <a class="btn btn-gold" href="#contact" data-book>Book a Call</a>
   </nav>
   <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
 </header>
@@ -301,7 +350,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:70px
     <h1>Grow your wealth with <span class="sh">quiet confidence.</span></h1>
     <p class="lead">Boutique advisory for founders, professionals, and families who want a real partner — not a call center. Disciplined strategy, total transparency, and someone who actually answers the phone.</p>
     <div class="hero-cta">
-      <a href="#contact" class="btn btn-gold">Book your private review →</a>
+      <a href="#contact" class="btn btn-gold" data-book>Book your private review →</a>
       <a href="#approach" class="btn btn-ghost">See how we work</a>
     </div>
     <div class="hero-note" style="margin-top:22px"><b>●</b> No cost. No obligation. 30 minutes that could reshape your next decade.</div>
@@ -479,7 +528,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:70px
         <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Quarterly deep reviews</li>
         <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Estate coordination</li>
       </ul>
-      <a href="#contact" class="btn btn-gold" style="width:100%;text-align:center">Book a call</a>
+      <a href="#contact" class="btn btn-gold" data-book style="width:100%;text-align:center">Book a call</a>
     </div>
     <div class="plan reveal d2">
       <div class="tier">Family Office</div>
@@ -504,8 +553,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:70px
     <h2>Let's build the wealth that lets you <em>breathe.</em></h2>
     <p class="lead">Book a private, no-pressure review. In 30 minutes you'll leave with at least one insight worth far more than the time it took — whether or not we ever work together.</p>
     <div class="hero-cta">
-      <a href="#" class="btn btn-gold" onclick="return false">Book your private review →</a>
-      <a href="#" class="btn btn-ghost" onclick="return false">Call (415) 555-0182</a>
+      <a href="#contact" class="btn btn-gold" data-book>Book your private review →</a>
+      <a href="tel:+14155550182" class="btn btn-ghost">Call (415) 555-0182</a>
     </div>
     <div class="hero-note" style="justify-content:center;margin-top:24px"><b>●</b> Limited new client capacity each quarter to protect service quality.</div>
   </div>
@@ -524,7 +573,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:70px
     </div>
     <div class="foot-col">
       <h4>Clients</h4>
-      <a href="#contact">Book a Call</a><a href="#contact">Client Login</a><a href="#contact">Insights</a><a href="#contact">FAQ</a>
+      <a href="#contact" data-book>Book a Call</a><a href="#contact">Client Login</a><a href="#contact">Insights</a><a href="#contact">FAQ</a>
     </div>
     <div class="foot-col">
       <h4>Connect</h4>
@@ -539,6 +588,60 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:70px
 </footer>
 
 <!-- THREE.JS -->
+<!-- BOOKING POPUP (Cal.com) -->
+<div class="bk" id="bk" aria-hidden="true">
+  <div class="bk-card" id="bkCard" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <button class="bk-x" id="bkClose" type="button" aria-label="Close">×</button>
+
+    <div data-bk-step="1">
+      <div class="bk-steps"><i class="on"></i><i></i><span>Step 1 of 2</span></div>
+      <h3 id="bkTitle">Your private <em>review</em></h3>
+      <p class="bk-sub">Four quick answers so your advisor arrives prepared. Then you pick the time.</p>
+      <form id="bkForm" novalidate>
+        <div class="bk-row">
+          <div class="bk-f"><label for="bkName">Full name</label><input id="bkName" name="name" type="text" autocomplete="name" required><div class="bk-err">Please add your name.</div></div>
+          <div class="bk-f"><label for="bkEmail">Email</label><input id="bkEmail" name="email" type="email" autocomplete="email" required><div class="bk-err">Please add a valid email.</div></div>
+        </div>
+        <div class="bk-row">
+          <div class="bk-f"><label for="bkFocus">What would you like to focus on?</label>
+            <select id="bkFocus" name="focus" required>
+              <option value="">Choose one</option>
+              <option>Retirement planning</option>
+              <option>Investment review</option>
+              <option>Tax strategy</option>
+              <option>Estate and legacy</option>
+            </select><div class="bk-err">Please choose one.</div></div>
+          <div class="bk-f"><label for="bkTimeline">When are you looking to start?</label>
+            <select id="bkTimeline" name="timeline" required>
+              <option value="">Choose one</option>
+              <option>Immediately</option>
+              <option>In 3-6 months</option>
+              <option>Just exploring</option>
+            </select><div class="bk-err">Please choose one.</div></div>
+        </div>
+        <div class="bk-f"><label for="bkNotes">Anything we should know? <span>(optional)</span></label><textarea id="bkNotes" name="notes" maxlength="600"></textarea></div>
+        <div class="bk-actions">
+          <div class="bk-fine">Your answers go only to the calendar on the next step.</div>
+          <button class="btn btn-gold" type="submit">Choose a time →</button>
+        </div>
+      </form>
+    </div>
+
+    <div data-bk-step="2" hidden>
+      <div class="bk-steps"><i class="on"></i><i class="on"></i><span>Step 2 of 2</span></div>
+      <button class="bk-back" id="bkBack" type="button">← Edit my answers</button>
+      <h3>Pick a time that <em>suits you</em></h3>
+      <p class="bk-sub">30 minutes, by video. Your details are already filled in.</p>
+      <div class="bk-cal">
+        <div id="bkCalInline"></div>
+        <div class="bk-state" id="bkLoading"><div class="bk-spin"></div><div>Opening the calendar…</div></div>
+        <div class="bk-state" id="bkFallback" hidden><strong>The calendar is taking too long</strong><div>You can still book on the booking page. Your details come with you.</div><a class="btn btn-gold" id="bkFallbackLink" href="#" target="_blank" rel="noopener">Open the booking page →</a></div>
+        <div class="bk-state" id="bkSetup" hidden><strong>Calendar not connected yet</strong><div>This is where the live calendar appears once the booking link is added to the site settings.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ---------- PRELOADER ---------- */
@@ -676,6 +779,127 @@ function runCount(el){
     el.textContent=pre+v+suf;if(pr<1)requestAnimationFrame(step);}
   requestAnimationFrame(step);
 }
+</script>
+<script>
+/* ===== Booking popup (Cal.com) =====
+   SETTINGS: the only lines to change.
+   CAL_LINK = your Cal.com event link without the domain, e.g. "your-name/30min".
+   Leave it empty and the popup shows a "not connected yet" message instead of the calendar. */
+var BOOKING = {
+  CAL_LINK: "gautomations/30min",
+  CAL_ORIGIN: "https://app.cal.com",
+  BRAND: "#C9A86A"
+};
+(function(){
+  var bk=document.getElementById('bk'); if(!bk) return;
+  var card=document.getElementById('bkCard'), form=document.getElementById('bkForm');
+  var steps=bk.querySelectorAll('[data-bk-step]');
+  var loading=document.getElementById('bkLoading'), fallback=document.getElementById('bkFallback'), setup=document.getElementById('bkSetup');
+  var inline=document.getElementById('bkCalInline');
+  var lastFocus=null, timer=null, calReady=false, listening=false;
+
+  function show(n){
+    steps.forEach(function(s){ s.hidden = s.getAttribute('data-bk-step')!==String(n); });
+    card.classList.toggle('wide', n===2);
+    card.scrollTop=0;
+  }
+  function open(e){
+    if(e) e.preventDefault();
+    lastFocus=document.activeElement;
+    var nav=document.getElementById('nav'); if(nav) nav.classList.remove('open');
+    show(1);
+    bk.classList.add('open'); bk.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    requestAnimationFrame(function(){ bk.classList.add('show'); });
+    setTimeout(function(){ document.getElementById('bkName').focus(); },60);
+  }
+  function close(){
+    bk.classList.remove('show'); bk.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    clearTimeout(timer);
+    setTimeout(function(){ bk.classList.remove('open'); },350);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener('click',open); });
+  document.getElementById('bkClose').addEventListener('click',close);
+  document.getElementById('bkBack').addEventListener('click',function(){ clearTimeout(timer); show(1); });
+  bk.addEventListener('mousedown',function(e){ if(e.target===bk) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!bk.classList.contains('open')) return;
+    if(e.key==='Escape'){ close(); return; }
+    if(e.key!=='Tab') return;
+    var f=[].filter.call(card.querySelectorAll('button,a[href],input,select,textarea'),function(el){ return el.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  });
+
+  function check(){
+    var ok=true, firstBad=null;
+    [['bkName',function(v){return v.trim().length>1;}],
+     ['bkEmail',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());}],
+     ['bkFocus',function(v){return !!v;}],
+     ['bkTimeline',function(v){return !!v;}]].forEach(function(r){
+      var el=document.getElementById(r[0]), good=r[1](el.value);
+      el.parentNode.classList.toggle('bad',!good);
+      el.setAttribute('aria-invalid',good?'false':'true');
+      if(!good){ ok=false; if(!firstBad) firstBad=el; }
+    });
+    if(firstBad) firstBad.focus();
+    return ok;
+  }
+  form.addEventListener('input',function(e){ var p=e.target.parentNode; if(p.classList.contains('bad')) p.classList.remove('bad'); });
+
+  function answers(){
+    return {
+      name:document.getElementById('bkName').value.trim(),
+      email:document.getElementById('bkEmail').value.trim(),
+      focus:document.getElementById('bkFocus').value,
+      timeline:document.getElementById('bkTimeline').value,
+      notes:document.getElementById('bkNotes').value.trim()
+    };
+  }
+  function state(which){
+    loading.hidden = which!=='loading';
+    fallback.hidden = which!=='fallback';
+    setup.hidden = which!=='setup';
+  }
+  function loadCal(){
+    if(window.Cal) return;
+    /* Cal.com's official loader: nothing is requested until this runs */
+    (function(C,A,L){var p=function(a,ar){a.q.push(ar);};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal;var ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];var s=d.createElement("script");s.src=A;s.onerror=function(){ state('fallback'); };d.head.appendChild(s);cal.loaded=true;}if(ar[0]===L){var api=function(){p(api,arguments);};var namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,BOOKING.CAL_ORIGIN+"/embed/embed.js","init");
+    Cal("init","booking",{origin:BOOKING.CAL_ORIGIN});
+  }
+  function startCalendar(){
+    var link=(BOOKING.CAL_LINK||'').replace(/^https?:\/\/[^/]+\//,'').replace(/^\/+|\/+$/g,'');
+    if(!link){ state('setup'); return; }
+    var a=answers();
+    var q='name='+encodeURIComponent(a.name)+'&email='+encodeURIComponent(a.email)+'&focus='+encodeURIComponent(a.focus)+'&timeline='+encodeURIComponent(a.timeline)+(a.notes?'&notes='+encodeURIComponent(a.notes):'');
+    document.getElementById('bkFallbackLink').href='https://cal.com/'+link+'?'+q;
+    state('loading'); calReady=false;
+    inline.innerHTML='';
+    loadCal();
+    var cfg={name:a.name,email:a.email,focus:a.focus,timeline:a.timeline,theme:'dark',layout:'month_view'};
+    if(a.notes) cfg.notes=a.notes;
+    Cal.ns.booking("inline",{elementOrSelector:"#bkCalInline",calLink:link,config:cfg});
+    Cal.ns.booking("ui",{theme:"dark",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{dark:{"cal-brand":BOOKING.BRAND},light:{"cal-brand":BOOKING.BRAND}}});
+    if(!listening){
+      listening=true;
+      Cal.ns.booking("on",{action:"linkReady",callback:function(){ calReady=true; clearTimeout(timer); state('none'); }});
+      Cal.ns.booking("on",{action:"linkFailed",callback:function(){ state('fallback'); }});
+    }
+    clearTimeout(timer);
+    timer=setTimeout(function(){ if(!calReady) state('fallback'); },8000);
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!check()) return;
+    show(2);
+    startCalendar();
+    document.getElementById('bkBack').focus();
+  });
+})();
 </script>
 </body>
 </html>
