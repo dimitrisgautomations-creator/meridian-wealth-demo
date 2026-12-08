@@ -50,9 +50,9 @@ If an option is spelled differently in Cal.com, that answer arrives empty. This 
 - [x] Phone layout
 
 ## Checklist before going live
-- [ ] Dimitris: create the Cal.com account (sign up with Google so Google Calendar connects)
-- [ ] Dimitris: add the two booking questions above to the event type
-- [ ] Put the link in `CAL_LINK`
+- [x] Dimitris: create the Cal.com account (username `gautomations`)
+- [x] Add the two booking questions above to the event type
+- [x] Put the link in `CAL_LINK` (`gautomations/30min`)
 - [ ] Book one test meeting: answers arrive filled in, email arrives, Google Calendar shows it
 - [ ] In Cal.com: a workflow for the confirmation email and a reminder 1 hour before
 - [ ] Merge (this publishes to the live GitHub Pages site)
