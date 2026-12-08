@@ -40,14 +40,14 @@ The two dropdowns are passed to Cal.com by **identifier**. In the event type, un
 If an option is spelled differently in Cal.com, that answer arrives empty. This was the bug in the lesson.
 
 ## Tasks
-- [ ] Popup in the site's own style (navy, gold, Fraunces), two steps, progress dots
-- [ ] Booking buttons open the popup; the two dead buttons in the final section now work (book, and call by phone)
-- [ ] Form checks name and email before moving on
-- [ ] Calendar loaded on demand, dark theme, gold accent, name/email/answers passed in
-- [ ] Fallback 1: no link set yet: a clear setup message, never a broken box
-- [ ] Fallback 2: calendar did not load in 8 seconds: a button that opens the booking page in a new tab
-- [ ] Keyboard: Esc closes, focus stays inside the popup, focus returns to the button
-- [ ] Phone layout
+- [x] Popup in the site's own style (navy, gold, Fraunces), two steps, progress dots
+- [x] Booking buttons open the popup; the two dead buttons in the final section now work (book, and call by phone)
+- [x] Form checks name and email before moving on
+- [x] Calendar loaded on demand, dark theme, gold accent, name/email/answers passed in
+- [x] Fallback 1: no link set yet: a clear setup message, never a broken box
+- [x] Fallback 2: calendar did not load in 8 seconds: a button that opens the booking page in a new tab
+- [x] Keyboard: Esc closes, focus stays inside the popup, focus returns to the button
+- [x] Phone layout
 
 ## Checklist before going live
 - [ ] Dimitris: create the Cal.com account (sign up with Google so Google Calendar connects)
